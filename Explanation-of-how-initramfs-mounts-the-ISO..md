@@ -23,7 +23,7 @@ Ensure the initramfs has these directories:
 ### Generating initramfs
 > I am not gonna be specific for any initramfs generator. You are on your own.
 
-- `busybox` binaries since it supports a wide range of necessary commands. 
+- `busybox` since it supports a wide range of necessary commands. 
 - Some binaries from `util-linux`, namely `losetup`, `switch_root`.
 - `kmod` binaries are needed. 
 - A shell such as `mksh` is required because `ash` sometimes does not work properly.
