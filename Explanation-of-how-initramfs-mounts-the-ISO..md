@@ -91,7 +91,7 @@ If you are using an initramfs generator which uses a function (mount handler) to
 The second way will be explained.
 
 1. Add a `Press any key to continue`. This is required since the ISO will not be found if we do not have this step. The ISO may need a break to mount successfully, though `sleep` do not work for this.
-> Author: I dont know either. 
+> I don't know why it has to be like this either, will try to explain it. 
 
 ```
 echo "Press any key to continue"
