@@ -23,15 +23,16 @@ Ensure the initramfs has these directories:
 ### Generating initramfs
 > I am not gonna be specific for any initramfs generator. You are on your own.
 
-- Some binaries from `util-linux`, namely `losetup`, `switch_root`, `modprobe`.
+- `busybox` binaries since it supports a wide range of necessary commands. 
+- Some binaries from `util-linux`, namely `losetup`, `switch_root`.
 - `kmod` binaries are needed. 
-- A shell is required because `ash` sometimes does not work properly.
+- A shell such as `mksh` is required because `ash` sometimes does not work properly.
 - All the libraries for the binaries (use `ldd` to trace them). 
 - Modules (take a look at base.sh and basefs.sh of [Hanh Linux gen-initramfs hooks][2])
-- All modules information
+- All modules information files at `/lib/modules/<kernel version>` 
 - An `init` file lies at the root of the initramfs.
-- If the initramfs generator does support hook, add several hooks to support the ISO process below.
-- Else, modify the `init` file to do that.
+- If the initramfs generator supports hooks, add several hooks to support the ISO process below.
+- Otherwise, modify the `init` file to do that.
 
 ### Process
 This section explains how the initramfs should work in an installation disc.
@@ -101,6 +102,7 @@ read a
 2. Check for the existence and validity of the ISO.
 
 ```
+# LABEL is parsed above (isolabel) or in the init file. 
 iso=$(blkid | grep $LABEL | cut -d ":" -f 1)
 
 if test -z "$iso"; then
@@ -108,7 +110,7 @@ if test -z "$iso"; then
   /bin/sh
 fi
 
-# To avoid having more than one ISO is selected, which can trigger an error, remove other devices listed.
+# Avoid having more than one ISO is selected, which can trigger an error.
 iso="$(echo $iso | cut -d " " -f 1)"
 
 # Check if the ISO is a block device (?) 
